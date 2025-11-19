@@ -1,5 +1,6 @@
 import re
 from collections import defaultdict
+import os
 
 
 # Keypad mapping A..Z -> 2..9
@@ -88,7 +89,7 @@ def print_all(lines: list[str]) -> bool:
 
 
 # Core query logic
--
+# -
 def query_phone(raw: str, code_to_words: dict[str, list[str]]) -> None:
     
     digits = re.sub(r"\D", "", raw)
@@ -154,7 +155,9 @@ def query_phone(raw: str, code_to_words: dict[str, list[str]]) -> None:
 
 # CLI
 def main():
-    WORDS_ZIP_PATH = r"C:\Users\Tipto\Desktop\Current Classes\CS421 Alg. Analysis\Project\Project 2\words.zip"
+    # WORDS_ZIP_PATH = r"C:\Users\Tipto\Desktop\Current Classes\CS421 Alg. Analysis\Project\Project 2\words.zip"
+    # Use os.path.join for cross-platform compatibility
+    WORDS_ZIP_PATH = os.path.join("words_extracted", "words.zip")    
 
     code_to_words = build_index_from_zip(WORDS_ZIP_PATH)
 
